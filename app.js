@@ -250,17 +250,17 @@ const DELIVERY_PASSWORD = "delivery123";
 
 // Saves the signed-in role ("customer", "admin" or "delivery").
 function saveSignedInRole(role) {
-  window.localStorage.setItem("atbSignedInRole", role);
+  window.sessionStorage.setItem("atbSignedInRole", role);
 }
 
 // Reads who is signed in, or returns null if nobody is.
 function getSignedInRole() {
-  return window.localStorage.getItem("atbSignedInRole");
+  return window.sessionStorage.getItem("atbSignedInRole");
 }
 
 // Clears the sign-in (used by the Log Out buttons).
 function logOut() {
-  window.localStorage.removeItem("atbSignedInRole");
+  window.sessionStorage.removeItem("atbSignedInRole");
   window.location.href = "login.html";
 }
 
@@ -696,8 +696,8 @@ function handleCheckoutSubmit(checkoutFormElement) {
   const grandTotal = subtotal + deliveryFee;
 
   // 4. Create a unique order ID by reading the existing orders.
-  const allOrdersSoFar = readLocalData().orders;
-  const newOrderId = generateNewOrderId(allOrdersSoFar);
+  const newOrderId = "ATB-" + Date.now().toString().slice(-5);
+
 
   const newOrder = {
     orderId: newOrderId,
@@ -718,10 +718,16 @@ function handleCheckoutSubmit(checkoutFormElement) {
   };
 
   // 5. Save the order, clear the cart, and send them to tracking.
-  DB.saveOrder(newOrder);
-  clearCart();
-  closeCartDrawer();
-  window.location.href = "track.html?id=" + newOrderId;
+  firebaseDb.collection(ORDERS_COLLECTION_NAME).doc(newOrderId).set(newOrder)
+  .then(function () {
+    clearCart();
+    closeCartDrawer();
+    window.location.href = "track.html?id=" + newOrderId;
+  })
+  .catch(function (error) {
+    alert("Could not save order to Firebase: " + error.message);
+  });
+
 }
 
 /* =============================================================
