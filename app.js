@@ -1105,7 +1105,7 @@ function validateCustomerLogin() {
     return;
   }
   saveSignedInRole("customer");
-   savedSignedInEmail(email);
+   saveSignedInEmail(email);
   window.location.href = "index.html";
 }
 
