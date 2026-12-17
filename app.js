@@ -1709,3 +1709,59 @@ document.addEventListener("DOMContentLoaded", function () {
   // If Firebase is switched on, copy the sample data across once.
   DB.seedIfEmpty();
 });
+
+function setupMyOrdersPage() {
+  const list = document.getElementById("myOrdersList");
+  if (!list) return;
+
+  const email = getSignedInEmail();
+  if (!email) {
+    list.innerHTML = `<p>Please <a href="login.html">log in</a> to view your past orders.</p>`;
+    return;
+  }
+
+  if (typeof firebase === "undefined" || !firebase.firestore) {
+    list.innerHTML = `<p>Could not connect to database.</p>`;
+    return;
+  }
+
+  firebase
+    .firestore()
+    .collection("orders")
+    .where("customerEmail", "==", email)
+    .get()
+    .then((snapshot) => {
+      if (snapshot.empty) {
+        list.innerHTML = `<p>No orders found for <strong>${email}</strong>.</p>`;
+        return;
+      }
+
+      const orders = [];
+      snapshot.forEach((doc) => orders.push(doc.data()));
+      orders.sort((a, b) => (b.orderId || "").localeCompare(a.orderId || ""));
+
+      list.innerHTML = orders
+        .map(
+          (o) => `
+          <div style="background:#fff; border:1px solid #e5d8c8; border-radius:12px; padding:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Order #${o.orderId}</strong>
+              <span>${o.status || "Order Placed"}</span>
+            </div>
+            <p style="margin:8px 0;">Total: <strong>₹${o.total}</strong> • Payment: ${o.paymentMethod}</p>
+            <div style="display:flex; gap:12px; margin-top:8px;">
+              <a href="track.html?orderId=${encodeURIComponent(o.orderId)}">Track Order</a>
+              <a href="bill.html?orderId=${encodeURIComponent(o.orderId)}">View Bill</a>
+            </div>
+          </div>`
+        )
+        .join("");
+    })
+    .catch((err) => {
+      console.error("My Orders error:", err);
+      list.innerHTML = `<p>Error loading orders: ${err.message}</p>`;
+    });
+}
+
+document.addEventListener("DOMContentLoaded", setupMyOrdersPage);
+
