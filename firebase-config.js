@@ -1,4 +1,4 @@
-// ---- SWITCH: Firebase is now turned ON ----
+// ---- SWITCH: Firebase is turned ON ----
 const isFirebaseConfigured = true;
 
 // ---- YOUR REAL FIREBASE KEYS ----
@@ -12,10 +12,10 @@ const firebaseConfig = {
   measurementId: "G-F3E5MN67G6"
 };
 
-let firebaseDb = null;
+var firebaseDb = null;
 
 if (isFirebaseConfigured) {
   document.write('<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"><\/script>');
   document.write('<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"><\/script>');
-  document.write('<script>firebase.initializeApp(firebaseConfig); window.firebaseDb = firebase.firestore();<\/script>');
+  document.write('<script>firebase.initializeApp(firebaseConfig); firebaseDb = firebase.firestore();<\/script>');
 }
