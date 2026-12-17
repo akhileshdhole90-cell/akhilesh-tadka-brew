@@ -712,7 +712,7 @@ function handleCheckoutSubmit(checkoutFormElement) {
   const newOrder = {
     orderId: newOrderId,
     customerName: customerName,
-    customerEmail: getSignedinEmail(),
+    customerEmail: getSignedInEmail(),
     phone: customerPhone,
     address: customerAddress,
     note: customerNote,
