@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order — Akhilesh Tadka &amp; Brew</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR                                         -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="track.html">Track Order</a>
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+
+    <!-- ============================================== -->
+    <!-- PAGE HEADING                                   -->
+    <!-- ============================================== -->
+    <section style="margin-top: 16px;">
+      <h1 class="section-title">Track Your Order</h1>
+      <p class="section-subtitle">Enter your order ID (like ATB-1001) to see its live status.</p>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- ORDER ID LOOKUP BOX: type an ID and press      -->
+    <!-- Track. The page also auto-reads ?id= from the  -->
+    <!-- URL after checkout.                            -->
+    <!-- ============================================== -->
+    <form class="track-lookup" id="trackLookupForm">
+      <input id="trackOrderIdInput" type="text" placeholder="e.g. ATB-1001">
+      <button class="btn btn-primary" type="submit">Track Order</button>
+    </form>
+
+    <!-- ============================================== -->
+    <!-- TRACKING RESULT: the 4-step progress bar and   -->
+    <!-- order summary are drawn here by app.js, and    -->
+    <!-- they refresh live when the status changes.     -->
+    <!-- ============================================== -->
+    <section id="trackResultContainer">
+      <!-- The tracking card is filled in by app.js -->
+    </section>
+
+    <!-- Helper text so visitors know which IDs to try -->
+    <section style="margin-top: 32px;">
+      <div class="demo-hint">
+        <strong>Try the demo orders:</strong> ATB-1001 (Preparing) or ATB-1002 (Order Placed).
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a> · <a href="menu.html">Menu</a> · <a href="login.html">Staff Login</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Every day, 8:00 AM – 11:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: same exact order on every page.       -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

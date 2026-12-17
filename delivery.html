@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery View — Akhilesh Tadka &amp; Brew</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR                                         -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================== -->
+  <!-- DELIVERY CONTENT: app.js first checks that the -->
+  <!-- logged-in role is "delivery". If not, it       -->
+  <!-- instantly redirects to login.html.             -->
+  <!-- ============================================== -->
+  <main class="page" id="deliveryRoot">
+
+    <!-- Page heading -->
+    <section style="margin-top: 16px;">
+      <h1 class="section-title">Delivery Runs</h1>
+      <p class="section-subtitle">Active orders with full address, phone and the amount to collect.</p>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- ACTIVE ORDERS: one card per order that is       -->
+    <!-- Preparing or Out for Delivery. Shows the COD    -->
+    <!-- amount to collect and a Mark Delivered button. -->
+    <!-- Refreshes live via the DB watcher.             -->
+    <!-- ============================================== -->
+    <section id="deliveryOrdersList">
+      <!-- The delivery cards are filled in by app.js -->
+    </section>
+
+    <!-- Friendly message when there is nothing to deliver -->
+    <section class="empty-state is-hidden" id="deliveryEmptyMessage">
+      No active deliveries right now. New orders will appear here automatically. 🛵
+    </section>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a> · <a href="menu.html">Menu</a> · <a href="admin.html">Admin</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: same exact order on every page.       -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

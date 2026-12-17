@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Akhilesh Tadka &amp; Brew</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR                                         -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================== -->
+  <!-- ADMIN CONTENT: app.js first checks that the    -->
+  <!-- logged-in role is "admin". If not, it instantly-->
+  <!-- redirects to login.html and nothing shows.     -->
+  <!-- ============================================== -->
+  <main class="page" id="adminRoot">
+
+    <!-- Page heading -->
+    <section style="margin-top: 16px;">
+      <h1 class="section-title">Admin Dashboard</h1>
+      <p class="section-subtitle">Live orders, discounts and the menu — all updating in real time.</p>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- DISCOUNT BANNER: shows how many of the two     -->
+    <!-- daily ₹200 discounts have been used today.     -->
+    <!-- It resets automatically every calendar day.    -->
+    <!-- ============================================== -->
+    <section class="admin-banner">
+      <div>
+        <div class="admin-banner-title">Special ₹200 Discount</div>
+        <p class="muted">Up to 2 discounts per day, for orders above ₹2,500.</p>
+      </div>
+      <div class="discount-count-number" id="adminDiscountBanner">
+        Today's ₹200 Discounts Used: 0 / 2
+      </div>
+      <button class="btn btn-outline" onclick="exportOrdersToCsv()">Export All Orders (CSV)</button>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- LIVE ORDERS TABLE: every order with status     -->
+    <!-- buttons and the conditional ₹200 discount      -->
+    <!-- button. Refreshes live via the DB watcher.     -->
+    <!-- ============================================== -->
+    <section>
+      <h2 class="section-title" style="font-size: 22px;">Live Orders</h2>
+      <div class="table-wrap" style="margin-bottom: 40px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Distance</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTableBody">
+            <!-- The order rows are filled in by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- MENU MANAGER: add / edit / delete dishes and   -->
+    <!-- toggle Available / Not Available. Toggling     -->
+    <!-- instantly disables "+ Add to Cart" on menu.html-->
+    <!-- ============================================== -->
+    <section>
+      <h2 class="section-title" style="font-size: 22px;">Menu Manager</h2>
+      <p class="section-subtitle">Add a new dish, edit prices, or mark items sold out.</p>
+
+      <!-- Add / Edit form: the button text changes to
+           "Save Changes" while editing an existing dish -->
+      <form class="menu-manager-form" id="menuManagerForm" onsubmit="handleMenuFormSubmit(event)">
+        <div>
+          <label class="form-label" for="menuFormName">Dish Name *</label>
+          <input class="form-input" id="menuFormName" type="text" placeholder="e.g. Methi Paratha">
+        </div>
+        <div>
+          <label class="form-label" for="menuFormPrice">Price (₹) *</label>
+          <input class="form-input" id="menuFormPrice" type="number" min="1" placeholder="e.g. 120">
+        </div>
+        <div>
+          <label class="form-label" for="menuFormCategory">Category</label>
+          <select class="form-select" id="menuFormCategory">
+            <option value="Indian Breakfast">Indian Breakfast</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Rotis">Rotis</option>
+            <option value="Desserts">Desserts</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="menuFormImage">Image Link (optional)</label>
+          <input class="form-input" id="menuFormImage" type="text" placeholder="https://… (a photo is used if empty)">
+        </div>
+        <div class="full-width">
+          <label class="form-label" for="menuFormDescription">Description</label>
+          <input class="form-input" id="menuFormDescription" type="text" placeholder="One tasty sentence about the dish">
+        </div>
+        <div class="full-width">
+          <button class="btn btn-primary" type="submit" id="menuFormSubmitButton">Add Menu Item</button>
+        </div>
+      </form>
+
+      <!-- The editable menu table -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Dish</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="menuManagerTableBody">
+            <!-- The menu rows are filled in by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a> · <a href="menu.html">Menu</a> · <a href="delivery.html">Delivery View</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: same exact order on every page.       -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — Akhilesh Tadka &amp; Brew</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR                                         -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="track.html">Track Order</a>
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+
+    <!-- ============================================== -->
+    <!-- LOGIN CARD: 3 role tabs (Customer / Admin /    -->
+    <!-- Delivery Boy). app.js handles tab switching,   -->
+    <!-- demo pre-fill and validation.                  -->
+    <!-- ============================================== -->
+    <section style="margin-top: 16px; text-align: center;">
+      <h1 class="section-title">Welcome Back</h1>
+      <p class="section-subtitle">Log in as a customer, or use the staff tabs to manage orders.</p>
+    </section>
+
+    <section class="login-card" id="loginCard">
+
+      <!-- The 3 role tabs -->
+      <div class="login-tabs">
+        <button class="login-tab active" data-role="customer">Customer</button>
+        <button class="login-tab" data-role="admin">Admin</button>
+        <button class="login-tab" data-role="delivery">Delivery Boy</button>
+      </div>
+
+      <!-- ---------- CUSTOMER FORM (visible by default) ---------- -->
+      <div class="login-form-panel" data-role="customer">
+        <form class="login-form" id="customerLoginForm">
+          <div id="customerErrorBox" class="error-box is-hidden"></div>
+          <div>
+            <label class="form-label" for="customerEmailInput">Email</label>
+            <input class="form-input" id="customerEmailInput" type="email" placeholder="you@example.com">
+          </div>
+          <div>
+            <label class="form-label" for="customerPasswordInput">Password</label>
+            <input class="form-input" id="customerPasswordInput" type="password" placeholder="At least 6 characters">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Log In as Customer</button>
+        </form>
+        <p class="demo-hint" style="margin-top: 16px;">
+          Customers can use any email and any password of 6+ characters for this demo cafe.
+        </p>
+      </div>
+
+      <!-- ---------- ADMIN FORM (hidden until its tab is clicked) ---------- -->
+      <div class="login-form-panel is-hidden" data-role="admin">
+        <form class="login-form" id="adminLoginForm">
+          <div id="adminErrorBox" class="error-box is-hidden"></div>
+          <div>
+            <label class="form-label" for="adminEmailInput">Admin Email</label>
+            <input class="form-input" id="adminEmailInput" type="email" placeholder="admin email">
+          </div>
+          <div>
+            <label class="form-label" for="adminPasswordInput">Admin Password</label>
+            <input class="form-input" id="adminPasswordInput" type="password" placeholder="admin password">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Log In as Admin</button>
+        </form>
+        <div class="demo-hint" style="margin-top: 16px;">
+          <p><strong>Demo admin:</strong> admin@akhileshtadka.com / admin123</p>
+          <button class="btn btn-outline btn-small" id="prefillAdminButton" style="margin-top: 8px;">Fill Demo Credentials</button>
+        </div>
+      </div>
+
+      <!-- ---------- DELIVERY BOY FORM (hidden until its tab is clicked) ---------- -->
+      <div class="login-form-panel is-hidden" data-role="delivery">
+        <form class="login-form" id="deliveryLoginForm">
+          <div id="deliveryErrorBox" class="error-box is-hidden"></div>
+          <div>
+            <label class="form-label" for="deliveryEmailInput">Delivery Email</label>
+            <input class="form-input" id="deliveryEmailInput" type="email" placeholder="delivery email">
+          </div>
+          <div>
+            <label class="form-label" for="deliveryPasswordInput">Delivery Password</label>
+            <input class="form-input" id="deliveryPasswordInput" type="password" placeholder="delivery password">
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Log In as Delivery Boy</button>
+        </form>
+        <div class="demo-hint" style="margin-top: 16px;">
+          <p><strong>Demo delivery:</strong> delivery@akhileshtadka.com / delivery123</p>
+          <button class="btn btn-outline btn-small" id="prefillDeliveryButton" style="margin-top: 8px;">Fill Demo Credentials</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a> · <a href="menu.html">Menu</a> · <a href="track.html">Track Order</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Every day, 8:00 AM – 11:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: same exact order on every page.       -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akhilesh Tadka &amp; Brew — Indian Cafe &amp; Kitchen</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR: the menu bar at the top of the page.   -->
+  <!-- The same navbar is used on every page.         -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="track.html">Track Order</a>
+        <!-- The Log In / Log Out links swap automatically in app.js -->
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <!-- The cart button opens the sliding cart drawer -->
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================== -->
+  <!-- HERO: the big welcome section with the tagline -->
+  <!-- ============================================== -->
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="hero-kicker">Indian Cafe &amp; Kitchen</p>
+        <h1 class="hero-title">Akhilesh Tadka &amp; Brew</h1>
+        <p class="hero-tagline">Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn-primary">Order Now</a>
+          <a href="track.html" class="btn btn-outline">Track Your Order</a>
+        </div>
+      </div>
+      <img class="hero-image"
+           src="https://images.pexels.com/photos/10204269/pexels-photo-10204269.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+           alt="A warm cup of coffee in a cozy cafe"
+           onerror="handleBrokenImage(this)">
+    </section>
+
+    <!-- ============================================== -->
+    <!-- FREE DELIVERY BANNER: green strip announcing   -->
+    <!-- the free 5 km delivery rule.                   -->
+    <!-- ============================================== -->
+    <section class="delivery-banner">
+      🛵 FREE Delivery on all orders within 5 km — beyond that, just ₹3 per extra km.
+    </section>
+
+    <!-- ============================================== -->
+    <!-- BESTSELLERS: 4 cards picked from the menu      -->
+    <!-- (the list of ids lives in app.js).             -->
+    <!-- ============================================== -->
+    <section style="margin-top: 48px;">
+      <h2 class="section-title">Customer Bestsellers</h2>
+      <p class="section-subtitle">The dishes our regulars keep coming back for.</p>
+      <div class="card-grid" id="bestsellerGrid">
+        <!-- The bestseller cards are filled in by app.js -->
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- HOW LIVE TRACKING WORKS: simple 4-step cards   -->
+    <!-- ============================================== -->
+    <section style="margin-top: 56px;">
+      <h2 class="section-title">How Live Tracking Works</h2>
+      <p class="section-subtitle">From our tawa to your door, you see every step in real time.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Place Your Order</h3>
+          <p>Add dishes to your cart, choose your distance and checkout in seconds.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Kitchen Starts Cooking</h3>
+          <p>The moment the kitchen fires up the tadka, your status flips to "Preparing".</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Out for Delivery</h3>
+          <p>A delivery partner picks up your hot food and heads your way.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Delivered &amp; Enjoy</h3>
+          <p>Your order is marked delivered live on the tracking page. Dig in!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER: shared by every page.                  -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="menu.html">Full Menu</a> · <a href="track.html">Track Order</a> · <a href="login.html">Staff Login</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Every day, 8:00 AM – 11:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- CART DRAWER: slides in from the right when the -->
+  <!-- navbar cart button is clicked.                 -->
+  <!-- ============================================== -->
+  <div class="drawer-backdrop is-hidden" id="cartDrawerBackdrop" data-close-cart></div>
+  <aside class="cart-drawer is-hidden" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="drawer-close-btn" data-close-cart>×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="empty-state is-hidden" id="cartEmptyMessage">Your cart is empty. Add something delicious from the menu!</p>
+      <div id="cartLinesContainer"></div>
+
+      <!-- Totals: subtotal, delivery fee and grand total -->
+      <div class="cart-totals is-hidden" id="cartTotalsBlock">
+        <div class="total-row"><span>Subtotal</span><span id="cartSubtotalValue">₹0</span></div>
+        <div class="total-row"><span>Delivery Fee</span><span id="cartDeliveryValue">₹0</span></div>
+        <div class="distance-row">
+          <span class="muted">Delivery Distance</span>
+          <select class="distance-select" id="cartDistanceSelect" onchange="handleDistanceChange(this)">
+            <option value="1">1 km</option>
+            <option value="1.5">1.5 km</option>
+            <option value="2">2 km</option>
+            <option value="2.5">2.5 km</option>
+            <option value="3">3 km</option>
+            <option value="3.5">3.5 km</option>
+            <option value="4">4 km</option>
+            <option value="4.5">4.5 km</option>
+            <option value="5">5 km</option>
+            <option value="6">6 km</option>
+            <option value="7">7 km</option>
+            <option value="8">8 km</option>
+            <option value="9">9 km</option>
+            <option value="10">10 km</option>
+            <option value="11">11 km</option>
+            <option value="12">12 km</option>
+            <option value="13">13 km</option>
+            <option value="14">14 km</option>
+            <option value="15">15 km</option>
+          </select>
+        </div>
+        <!-- Green badge when free, grey note otherwise (set by app.js) -->
+        <div id="cartFeeNote" class="free-delivery-badge">FREE Delivery Unlocked!</div>
+        <div class="total-row grand"><span>Total</span><span id="cartGrandValue">₹0</span></div>
+      </div>
+    </div>
+
+    <!-- Step 1: the big checkout button -->
+    <div style="padding: 16px 24px 8px 24px;">
+      <button class="btn btn-primary is-hidden" id="checkoutStartButton"
+              style="width: 100%;" onclick="showCheckoutForm()">Proceed to Checkout</button>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- CHECKOUT FORM: appears when the button above   -->
+    <!-- is clicked. Saved by app.js on submit.         -->
+    <!-- ============================================== -->
+    <form class="checkout-form is-hidden" id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+      <div id="checkoutErrorBox" class="error-box is-hidden"></div>
+      <div>
+        <label class="form-label" for="checkoutName">Your Name *</label>
+        <input class="form-input" id="checkoutName" type="text" placeholder="e.g. Priya Verma">
+      </div>
+      <div>
+        <label class="form-label" for="checkoutPhone">Phone Number *</label>
+        <input class="form-input" id="checkoutPhone" type="tel" placeholder="10-digit mobile number">
+      </div>
+      <div>
+        <label class="form-label" for="checkoutAddress">Delivery Address *</label>
+        <textarea class="form-textarea" id="checkoutAddress" placeholder="House / street / landmark"></textarea>
+      </div>
+      <div>
+        <label class="form-label" for="checkoutNote">Note for the Kitchen (optional)</label>
+        <input class="form-input" id="checkoutNote" type="text" placeholder="e.g. less spicy">
+      </div>
+      <div>
+        <label class="form-label" for="checkoutPayment">Payment Method</label>
+        <select class="form-select" id="checkoutPayment">
+          <option value="UPI">UPI</option>
+          <option value="COD">Cash on Delivery</option>
+          <option value="Card">Card</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width: 100%;">Place Order</button>
+    </form>
+  </aside>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: loaded in this exact order.           -->
+  <!-- 1. firebase-config.js (database settings)      -->
+  <!-- 2. data.js (menu items and sample orders)      -->
+  <!-- 3. app.js (all the logic)                      -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

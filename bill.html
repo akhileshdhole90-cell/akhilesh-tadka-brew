@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Bill — Akhilesh Tadka &amp; Brew</title>
+  <link rel="icon" href="public/vite.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- NAVBAR: hidden when printing (see style.css).  -->
+  <!-- ============================================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ATB</span>
+        <span class="brand-name">Akhilesh Tadka <em>&amp;</em> Brew</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="track.html">Track Order</a>
+        <a href="login.html" id="navbarLoginLink">Log In</a>
+        <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+        <button class="cart-button" id="navbarCartButton">
+          🛒 Cart <span class="cart-count" id="navbarCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================== -->
+  <!-- BILL PAGE: a designer receipt on warm cream    -->
+  <!-- paper with zigzag (serrated) top and bottom    -->
+  <!-- edges, a PAID / COD stamp, a green ₹200        -->
+  <!-- discount row when applied, and a CSS barcode.  -->
+  <!-- The receipt content is drawn by app.js, which  -->
+  <!-- reads the order id from the URL (?id=ATB-1001).-->
+  <!-- ============================================== -->
+  <main class="bill-page-bg">
+    <div class="bill-wrapper">
+
+      <!-- Zigzag edge at the top of the receipt paper -->
+      <div class="receipt-edge-top"></div>
+
+      <!-- The receipt paper itself -->
+      <div class="receipt-paper" id="receiptPaper">
+        <!-- The bill is filled in by app.js -->
+      </div>
+
+      <!-- Zigzag edge at the bottom of the receipt paper -->
+      <div class="receipt-edge-bottom"></div>
+
+      <!-- Action buttons (hidden when printing) -->
+      <div class="bill-actions">
+        <button class="btn btn-primary" onclick="printBill()">Print / Save PDF</button>
+        <button class="btn btn-outline" onclick="copyBillLink()">Copy Link</button>
+        <a class="btn btn-outline" href="track.html">Back to Tracking</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- FOOTER: hidden when printing.                  -->
+  <!-- ============================================== -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Akhilesh Tadka &amp; Brew</h4>
+        <p>Fresh Breakfast. Warm Rotis. Delivered Hot.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a> · <a href="menu.html">Menu</a> · <a href="track.html">Track Order</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- SCRIPTS: same exact order on every page.       -->
+  <!-- ============================================== -->
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

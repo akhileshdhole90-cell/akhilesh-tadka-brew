@@ -1,0 +1,9 @@
+{
+  "name": "akhilesh-tadka-and-brew",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static website for Akhilesh Tadka & Brew — plain HTML, CSS and JavaScript. No build step needed.",
+  "scripts": {
+    "start": "echo 'Open index.html in your browser, or let the Bolt preview serve this folder.'"
+  }
+}

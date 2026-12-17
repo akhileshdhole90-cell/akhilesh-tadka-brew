@@ -1,0 +1,1094 @@
+/* =============================================================
+   style.css — ONE stylesheet for the whole website.
+   "Akhilesh Tadka & Brew" — Indian Cafe & Kitchen.
+
+   HOW TO USE THIS FILE:
+   - Every section has a big header like === NAVBAR ===.
+   - Look for  EDIT COLORS HERE  to change the theme quickly.
+   - All sizes use a simple 8px spacing scale (8, 16, 24, 32...).
+   ============================================================= */
+
+/* === EDIT COLORS HERE (change these to re-theme the site) === */
+:root {
+  --cream: #FAF7F2;            /* main page background (warm cream)      */
+  --paper: #FFFDF8;            /* receipt paper + card backgrounds       */
+  --espresso: #3B2618;         /* deep espresso brown — main text color  */
+  --espresso-soft: #6B5240;    /* lighter brown for secondary text       */
+  --terracotta: #C86D3B;       /* burnt terracotta — buttons & accents   */
+  --terracotta-dark: #A8552A;  /* darker terracotta for button hover     */
+  --forest: #2E6B3E;           /* forest green — success & status pills  */
+  --forest-dark: #1F5130;      /* darker green for "Delivered"           */
+  --amber: #B98A2F;            /* warm amber for "Order Placed" pills    */
+  --red: #B33A2B;              /* error red for form mistakes            */
+  --line: #EADFD3;             /* soft brown border color                */
+  --line-soft: #F0E7DB;        /* even softer divider color              */
+  --shadow: 0 8px 24px rgba(59, 38, 24, 0.10); /* soft card shadow       */
+}
+
+/* === BASIC RESET: removes default browser spacing === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === BODY: fonts and page background === */
+body {
+  font-family: "Inter", Arial, sans-serif;          /* body font (change here) */
+  background-color: var(--cream);
+  color: var(--espresso);
+  line-height: 1.5;                                  /* 150% for easy reading */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings use the serif "Playfair Display" font */
+h1, h2, h3, .brand-name, .price, .bill-cafe-name {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.2;                                  /* 120% for headings */
+  color: var(--espresso);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--terracotta-dark);
+  text-decoration: none;
+}
+
+/* Hide things with this class (used by the cart drawer etc.) */
+.is-hidden {
+  display: none !important;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Main terracotta button (change --terracotta above to recolor) */
+.btn-primary {
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background-color: var(--terracotta-dark); }
+
+/* Green button (used for the ₹200 discount action) */
+.btn-success {
+  background-color: var(--forest);
+  color: #FFFFFF;
+}
+.btn-success:hover { background-color: var(--forest-dark); }
+
+/* Quiet outline button */
+.btn-outline {
+  background-color: transparent;
+  color: var(--espresso);
+  border: 2px solid var(--line);
+}
+.btn-outline:hover { border-color: var(--terracotta); color: var(--terracotta-dark); }
+
+/* Small buttons used inside tables and cards */
+.btn-small {
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.btn-danger {
+  background-color: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+}
+.btn-danger:hover { background-color: var(--red); color: #FFFFFF; }
+
+/* === NAVBAR: the menu bar at the top of every page === */
+.navbar {
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.navbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+}
+.brand-name em {
+  color: var(--terracotta);
+  font-style: normal;
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--espresso);
+  font-weight: 500;
+  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav-links a:hover {
+  color: var(--terracotta-dark);
+  border-bottom-color: var(--terracotta);
+}
+
+/* Cart button in the navbar (with the little count bubble) */
+.cart-button {
+  background-color: var(--espresso);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+}
+.cart-button:hover { background-color: var(--terracotta-dark); }
+.cart-count {
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  border-radius: 999px;
+  font-size: 12px;
+  min-width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* === PAGE CONTAINER: keeps content centered with breathing room === */
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px 64px 24px;
+}
+
+/* === HERO: the big welcome section on the home page === */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding: 48px 0 24px 0;
+}
+.hero-kicker {
+  color: var(--terracotta-dark);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.hero-tagline {
+  font-size: 19px;
+  color: var(--espresso-soft);
+  margin-bottom: 24px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-image {
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  height: 360px;
+  object-fit: cover;      /* crops the photo nicely instead of stretching */
+}
+
+/* === FREE DELIVERY BANNER: the green strip under the hero === */
+.delivery-banner {
+  margin: 24px 0;
+  background-color: var(--forest);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* === SECTION HEADINGS (used on all pages) === */
+.section-title {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+.section-subtitle {
+  color: var(--espresso-soft);
+  margin-bottom: 24px;
+}
+
+/* === MENU CARD GRID (home bestsellers + full menu) === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+.menu-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeUp 0.35s ease both;   /* small entrance animation */
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.menu-card-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+.menu-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.menu-card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.menu-card-name {
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--terracotta-dark);
+  white-space: nowrap;
+}
+.menu-card-description {
+  font-size: 14px;
+  color: var(--espresso-soft);
+  flex: 1;
+}
+.menu-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Small round green/brown dot that marks Veg vs Non-Veg */
+.veg-dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--forest);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.veg-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--forest);
+}
+.veg-dot.non-veg { border-color: var(--red); }
+.veg-dot.non-veg .veg-dot-inner { background-color: var(--red); border-radius: 50%; }
+
+/* "Sold out" style for unavailable items */
+.sold-out-label {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* === CATEGORY TABS + SEARCH + VEG FILTER (menu page toolbar) === */
+.menu-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.category-tab {
+  border: 2px solid var(--line);
+  background-color: var(--paper);
+  color: var(--espresso);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.category-tab:hover { border-color: var(--terracotta); }
+.category-tab.active {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: #FFFFFF;
+}
+.menu-filters-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--paper);
+  color: var(--espresso);
+}
+.search-input:focus, textarea:focus, select:focus, .form-input:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+.veg-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: var(--paper);
+  border: 2px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.veg-toggle input { width: 18px; height: 18px; accent-color: var(--forest); }
+
+/* === HOW TRACKING WORKS (home page 4 steps) === */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.step-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+}
+.step-card h3 { font-size: 19px; margin-bottom: 6px; font-family: "Inter", Arial, sans-serif; }
+.step-card p { font-size: 14px; color: var(--espresso-soft); }
+
+/* === CART DRAWER: slides in from the right side === */
+.drawer-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(59, 38, 24, 0.5);
+  z-index: 90;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 420px;
+  max-width: 100%;
+  background-color: var(--cream);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(59, 38, 24, 0.25);
+  animation: slideIn 0.25s ease both;
+}
+.drawer-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+.drawer-close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--espresso-soft);
+}
+.drawer-close-btn:hover { color: var(--espresso); }
+
+/* One line inside the cart: name, +/- buttons, price */
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.cart-line-name { font-weight: 600; font-size: 15px; }
+.cart-line-price { color: var(--espresso-soft); font-size: 14px; }
+.quantity-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  background-color: var(--paper);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--espresso);
+}
+.quantity-btn:hover { border-color: var(--terracotta); color: var(--terracotta-dark); }
+
+/* Totals block inside the drawer */
+.cart-totals {
+  border-top: 2px solid var(--espresso);
+  margin-top: 12px;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.total-row.grand { font-weight: 700; font-size: 18px; }
+.distance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.distance-select {
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--paper);
+  font-size: 14px;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--espresso);
+}
+
+/* Green badge shown when delivery is free (5 km or less) */
+.free-delivery-badge {
+  background-color: var(--forest);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.delivery-fee-note {
+  background-color: var(--line-soft);
+  color: var(--espresso-soft);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* === CHECKOUT FORM (inside the cart drawer) === */
+.checkout-form {
+  border-top: 2px solid var(--espresso);
+  padding: 16px 24px 24px 24px;
+  background-color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60%;
+  overflow-y: auto;
+}
+.form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--espresso-soft);
+  display: block;
+  margin-bottom: 4px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--espresso);
+}
+.form-textarea { resize: vertical; min-height: 70px; }
+
+/* === TRACKING PAGE: lookup box + 4-step progress bar === */
+.track-lookup {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.track-lookup input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: "Inter", Arial, sans-serif;
+}
+.track-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.track-order-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+/* The 4-step horizontal progress bar */
+.tracking-steps {
+  display: flex;
+  margin: 24px 0;
+}
+.tracking-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--espresso-soft);
+}
+/* The connecting line between steps */
+.tracking-step::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background-color: var(--line);
+  z-index: 0;
+}
+.tracking-step:first-child::before { display: none; }
+.tracking-step.done::before { background-color: var(--forest); }
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--line);
+  color: var(--espresso);
+  border: 3px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px auto;
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tracking-step.done .step-circle {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+}
+.tracking-step.done { color: var(--forest-dark); }
+
+/* === STATUS PILLS (colored labels for order status) === */
+.status-pill {
+  display: inline-block;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.status-order-placed { background-color: var(--amber); }
+.status-preparing { background-color: var(--terracotta); }
+.status-out-for-delivery { background-color: var(--forest); }
+.status-delivered { background-color: var(--forest-dark); }
+
+/* === TABLES (admin dashboard + menu manager) === */
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.data-table th {
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  background-color: var(--line-soft);
+  padding: 14px 16px;
+}
+.data-table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 14px;
+  vertical-align: middle;
+}
+.table-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.muted { color: var(--espresso-soft); font-size: 13px; }
+
+/* === ADMIN BANNER: shows how many ₹200 discounts were used today === */
+.admin-banner {
+  background-color: var(--paper);
+  border: 2px solid var(--terracotta);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.admin-banner-title { font-size: 20px; font-weight: 700; }
+.discount-count-number {
+  color: var(--terracotta-dark);
+  font-size: 26px;
+  font-weight: 800;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* === MENU MANAGER FORM (admin page) === */
+.menu-manager-form {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.menu-manager-form .full-width { grid-column: 1 / -1; }
+.menu-thumb {
+  width: 56px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* === DELIVERY BOY ORDER CARDS === */
+.delivery-order-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+.delivery-order-card h3 { font-family: "Inter", Arial, sans-serif; font-size: 18px; }
+.cod-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--forest-dark);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* === LOGIN PAGE === */
+.login-card {
+  max-width: 460px;
+  margin: 24px auto 0 auto;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.login-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.login-tab {
+  flex: 1;
+  border: 2px solid var(--line);
+  background-color: var(--cream);
+  padding: 10px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--espresso);
+  transition: all 0.15s ease;
+}
+.login-tab.active {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: #FFFFFF;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.demo-hint {
+  background-color: var(--line-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--espresso-soft);
+}
+.error-box {
+  background-color: #F7E3DF;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+/* =============================================================
+   BILL PAGE — the designer online receipt.
+   The receipt is a cream "paper" card with zigzag (serrated)
+   edges at the top and bottom, like a real printed bill.
+   ============================================================= */
+.bill-page-bg {
+  background-color: var(--cream);
+  padding: 32px 16px 64px 16px;
+}
+.bill-wrapper {
+  max-width: 460px;
+  margin: 0 auto;
+}
+/* The zigzag edge above the paper (teeth point up) */
+.receipt-edge-top {
+  height: 16px;
+  background-image:
+    linear-gradient(45deg, var(--paper) 8px, transparent 8px),
+    linear-gradient(-45deg, var(--paper) 8px, transparent 8px);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+/* The zigzag edge below the paper (teeth point down) */
+.receipt-edge-bottom {
+  height: 16px;
+  background-image:
+    linear-gradient(135deg, var(--paper) 8px, transparent 8px),
+    linear-gradient(-135deg, var(--paper) 8px, transparent 8px);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  background-position: left top;
+}
+.receipt-paper {
+  background-color: var(--paper);
+  padding: 28px 28px 24px 28px;
+  box-shadow: var(--shadow);
+}
+.bill-cafe-name {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+.bill-cafe-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--espresso-soft);
+  margin-top: 4px;
+}
+/* Dotted divider lines, like a real receipt */
+.receipt-divider {
+  border: none;
+  border-top: 2px dashed var(--line);
+  margin: 16px 0;
+}
+.receipt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.receipt-meta-row span:first-child { color: var(--espresso-soft); }
+.bill-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+/* The dotted "........" leader between item name and price */
+.bill-item-name { color: var(--espresso); }
+.bill-item-qty { color: var(--espresso-soft); font-size: 12px; }
+.bill-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 700;
+  padding-top: 8px;
+}
+/* Green highlighted row for the special ₹200 admin discount */
+.discount-row {
+  display: flex;
+  justify-content: space-between;
+  background-color: #E4F1E6;
+  color: var(--forest-dark);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+/* Big diagonal PAID / COD stamp */
+.bill-stamp {
+  margin: 20px auto 4px auto;
+  width: fit-content;
+  border: 3px solid var(--forest);
+  color: var(--forest);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 18px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  transform: rotate(-6deg);
+  text-transform: uppercase;
+}
+.bill-stamp.cod {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* CSS-only barcode: stripes drawn with a repeating gradient */
+.bill-barcode {
+  height: 52px;
+  margin-top: 16px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--espresso) 0px, var(--espresso) 2px,
+    transparent 2px, transparent 5px,
+    var(--espresso) 5px, var(--espresso) 9px,
+    transparent 9px, transparent 11px,
+    var(--espresso) 11px, var(--espresso) 12px,
+    transparent 12px, transparent 16px
+  );
+}
+.barcode-number {
+  text-align: center;
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: var(--espresso-soft);
+  margin-top: 6px;
+}
+.bill-thankyou {
+  text-align: center;
+  font-size: 13px;
+  color: var(--espresso-soft);
+  margin-top: 12px;
+}
+.bill-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* === FOOTER === */
+.page-footer {
+  border-top: 1px solid var(--line);
+  background-color: var(--paper);
+  margin-top: 48px;
+}
+.footer-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--espresso-soft);
+}
+.footer-inner h4 { margin-bottom: 8px; color: var(--espresso); }
+
+/* === SMALL TOAST POPUP (shows "Added to cart" messages) === */
+.toast-popup {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--espresso);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  z-index: 200;
+  animation: fadeUp 0.25s ease both;
+}
+
+/* === TINY ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* === EMPTY STATE (used when a list has nothing to show) === */
+.empty-state {
+  background-color: var(--paper);
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--espresso-soft);
+}
+
+/* === RESPONSIVE RULES: tablets and phones === */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;   /* stack the hero text above the photo */
+    padding-top: 24px;
+  }
+  .hero-title { font-size: 38px; }
+  .hero-image { height: 260px; }
+  .menu-manager-form { grid-template-columns: 1fr; }
+  .delivery-order-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .navbar-inner { padding: 12px 16px; }
+  .page { padding: 24px 16px 48px 16px; }
+  .hero-title { font-size: 32px; }
+  .cart-drawer { width: 100%; }   /* cart drawer fills the whole phone screen */
+  .login-card { padding: 24px; }
+  .section-title { font-size: 24px; }
+  .brand-name { font-size: 18px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; }
+}
+
+/* === PRINT RULES (for the bill's "Print / Save PDF" button) ===
+   When printing, we hide the navbar, footer and buttons and show
+   ONLY the clean receipt paper. */
+@media print {
+  .navbar, .page-footer, .bill-actions, .no-print, .drawer-backdrop, .cart-drawer {
+    display: none !important;
+  }
+  body { background-color: #FFFFFF; }
+  .bill-page-bg { padding: 0; }
+  .receipt-paper { box-shadow: none; }
+}
