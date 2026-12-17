@@ -258,11 +258,21 @@ function getSignedInRole() {
   return window.sessionStorage.getItem("atbSignedInRole");
 }
 
+function saveSignedInEmail(email) {
+  window.sessionStorage.setItem("atbSignedInEmail", email.toLowerCase());
+}
+
+function getSignedInEmail() {
+  return window.sessionStorage.getItem("atbSignedInEmail") || "";
+}
+
 // Clears the sign-in (used by the Log Out buttons).
 function logOut() {
   window.sessionStorage.removeItem("atbSignedInRole");
+  window.sessionStorage.removeItem("atbSignedInEmail");
   window.location.href = "login.html";
 }
+
 
 /* =============================================================
    PART 3: CART HELPERS (saved in localStorage)
@@ -702,6 +712,7 @@ function handleCheckoutSubmit(checkoutFormElement) {
   const newOrder = {
     orderId: newOrderId,
     customerName: customerName,
+    customerEmail: getSignedinEmail(),
     phone: customerPhone,
     address: customerAddress,
     note: customerNote,
@@ -1094,6 +1105,7 @@ function validateCustomerLogin() {
     return;
   }
   saveSignedInRole("customer");
+   savedSignedInEmail(email);
   window.location.href = "index.html";
 }
 
