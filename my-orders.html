@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — Akhilesh Tadka & Brew</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">ATB</span>
+      <span class="brand-name">Akhilesh Tadka &amp; Brew</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="track.html">Track Order</a>
+      <a href="my-orders.html" class="active">My Orders</a>
+      <a href="login.html" id="navbarLoginLink">Log In</a>
+      <a href="#" id="navbarLogoutLink" class="is-hidden">Log Out</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+    <h1>My Past Orders</h1>
+    <p>View all orders placed with your logged-in email.</p>
+    <div id="myOrdersList" style="margin-top: 24px;">Loading your orders...</div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
