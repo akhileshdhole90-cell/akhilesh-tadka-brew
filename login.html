@@ -51,8 +51,6 @@
       <!-- The 3 role tabs -->
       <div class="login-tabs">
         <button class="login-tab active" data-role="customer">Customer</button>
-        <button class="login-tab" data-role="admin">Admin</button>
-        <button class="login-tab" data-role="delivery">Delivery Boy</button>
       </div>
 
       <!-- ---------- CUSTOMER FORM (visible by default) ---------- -->
@@ -76,18 +74,7 @@
 
       <!-- ---------- ADMIN FORM (hidden until its tab is clicked) ---------- -->
       <div class="login-form-panel is-hidden" data-role="admin">
-        <form class="login-form" id="adminLoginForm">
-          <div id="adminErrorBox" class="error-box is-hidden"></div>
-          <div>
-            <label class="form-label" for="adminEmailInput">Admin Email</label>
-            <input class="form-input" id="adminEmailInput" type="email" placeholder="admin email">
-          </div>
-          <div>
-            <label class="form-label" for="adminPasswordInput">Admin Password</label>
-            <input class="form-input" id="adminPasswordInput" type="password" placeholder="admin password">
-          </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%;">Log In as Admin</button>
-        </form>
+        
         <div class="demo-hint" style="margin-top: 16px;">
           <p><strong>Demo admin:</strong> admin@akhileshtadka.com / admin123</p>
           <button class="btn btn-outline btn-small" id="prefillAdminButton" style="margin-top: 8px;">Fill Demo Credentials</button>
@@ -96,18 +83,6 @@
 
       <!-- ---------- DELIVERY BOY FORM (hidden until its tab is clicked) ---------- -->
       <div class="login-form-panel is-hidden" data-role="delivery">
-        <form class="login-form" id="deliveryLoginForm">
-          <div id="deliveryErrorBox" class="error-box is-hidden"></div>
-          <div>
-            <label class="form-label" for="deliveryEmailInput">Delivery Email</label>
-            <input class="form-input" id="deliveryEmailInput" type="email" placeholder="delivery email">
-          </div>
-          <div>
-            <label class="form-label" for="deliveryPasswordInput">Delivery Password</label>
-            <input class="form-input" id="deliveryPasswordInput" type="password" placeholder="delivery password">
-          </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%;">Log In as Delivery Boy</button>
-        </form>
         <div class="demo-hint" style="margin-top: 16px;">
           <p><strong>Demo delivery:</strong> delivery@akhileshtadka.com / delivery123</p>
           <button class="btn btn-outline btn-small" id="prefillDeliveryButton" style="margin-top: 8px;">Fill Demo Credentials</button>
