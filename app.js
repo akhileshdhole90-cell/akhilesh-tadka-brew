@@ -1121,7 +1121,8 @@ function validateAdminLogin() {
     return;
   }
   saveSignedInRole("admin");
-  window.location.href = "admin.html";
+  window.location.href = "/akhilesh-tadka-brew/admin.html";
+
 }
 
 // Delivery login: checks against the fixed demo delivery account.
@@ -1136,7 +1137,8 @@ function validateDeliveryLogin() {
     return;
   }
   saveSignedInRole("delivery");
-  window.location.href = "delivery.html";
+  window.location.href = "/akhilesh-tadka-brew/delivery.html";
+
 }
 
 // ---------- AUTH GUARDS (admin.html and delivery.html) ----------
