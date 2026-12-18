@@ -1585,7 +1585,8 @@ function setupBillPage() {
   }
 
   const urlParameters = new URLSearchParams(window.location.search);
-  const orderIdFromUrl = urlParameters.get("id");
+  const orderIdFromUrl = urlParameters.get("id") || urlParameters.get("orderId");
+
 
   if (orderIdFromUrl === null || orderIdFromUrl === "") {
     receiptPaper.innerHTML =
